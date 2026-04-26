@@ -1,75 +1,432 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WNZY PROJECT Official</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Redirecting...</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+    :root {
+      --bg: #020409;
+      --accent: #00ffe7;
+      --accent2: #ff2d6b;
+      --mid: #0d1117;
+      --glow: 0 0 20px rgba(0,255,231,0.6), 0 0 60px rgba(0,255,231,0.2);
+      --glow2: 0 0 20px rgba(255,45,107,0.6);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--accent);
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Grid bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,231,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,231,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridShift 8s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes gridShift {
+      0% { transform: perspective(600px) rotateX(10deg) translateY(0); }
+      100% { transform: perspective(600px) rotateX(10deg) translateY(40px); }
+    }
+
+    /* Scanlines */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.15) 0px,
+        rgba(0,0,0,0.15) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: clamp(1rem, 4vw, 2rem);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .glitch-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .glitch {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-shadow: var(--glow);
+      position: relative;
+      animation: flicker 4s infinite;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    .glitch::before {
+      color: var(--accent2);
+      clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+      transform: translate(-3px, 0);
+      animation: glitchTop 2.5s infinite;
+    }
+
+    .glitch::after {
+      color: #00b8ff;
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+      transform: translate(3px, 0);
+      animation: glitchBot 3s infinite;
+    }
+
+    @keyframes glitchTop {
+      0%,90%,100% { transform: translate(0,0); opacity: 0; }
+      91% { transform: translate(-4px, -2px); opacity: 1; }
+      93% { transform: translate(4px, 0); opacity: 1; }
+      95% { transform: translate(0, 0); opacity: 0; }
+    }
+
+    @keyframes glitchBot {
+      0%,85%,100% { transform: translate(0,0); opacity: 0; }
+      86% { transform: translate(4px, 2px); opacity: 1; }
+      89% { transform: translate(-2px, 0); opacity: 1; }
+      91% { transform: translate(0, 0); opacity: 0; }
+    }
+
+    @keyframes flicker {
+      0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; }
+      20%,22%,24%,55% { opacity: 0.85; }
+    }
+
+    .terminal-box {
+      border: 1px solid rgba(0,255,231,0.3);
+      background: rgba(0,255,231,0.03);
+      backdrop-filter: blur(4px);
+      padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 2.5rem);
+      margin: 1.5rem auto;
+      max-width: 520px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,255,231,0.08), inset 0 0 40px rgba(0,255,231,0.03);
+    }
+
+    .terminal-box::before {
+      content: '[ SYSTEM ]';
+      position: absolute;
+      top: -0.7em;
+      left: 1.5rem;
+      background: var(--bg);
+      padding: 0 0.5rem;
+      font-size: 0.7rem;
+      color: rgba(0,255,231,0.5);
+      letter-spacing: 0.2em;
+    }
+
+    .terminal-box::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: scanLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scanLine {
+      0% { opacity: 0; transform: translateX(-100%); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(100%); }
+    }
+
+    .log-line {
+      text-align: left;
+      font-size: clamp(0.65rem, 2.2vw, 0.78rem);
+      line-height: 2;
+      color: rgba(0,255,231,0.7);
+      opacity: 0;
+      transform: translateX(-10px);
+      animation: lineIn 0.4s forwards;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-line.warn { color: var(--accent2); }
+    .log-line.ok   { color: #39ff14; }
+
+    .log-line:nth-child(1) { animation-delay: 0.2s; }
+    .log-line:nth-child(2) { animation-delay: 0.7s; }
+    .log-line:nth-child(3) { animation-delay: 1.2s; }
+    .log-line:nth-child(4) { animation-delay: 1.7s; }
+    .log-line:nth-child(5) { animation-delay: 2.2s; }
+    .log-line:nth-child(6) { animation-delay: 2.7s; }
+
+    @keyframes lineIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin: clamp(1rem, 3vw, 2rem) auto;
+      max-width: 520px;
+      width: 100%;
+      position: relative;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      color: rgba(0,255,231,0.5);
+    }
+
+    .progress-track {
+      height: 4px;
+      background: rgba(0,255,231,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #00b8ff);
+      box-shadow: var(--glow);
+      border-radius: 2px;
+      animation: fillBar 3.5s cubic-bezier(0.4,0,0.2,1) 0.3s forwards;
+    }
+
+    @keyframes fillBar {
+      0%   { width: 0%; }
+      30%  { width: 40%; }
+      60%  { width: 70%; }
+      85%  { width: 90%; }
+      100% { width: 100%; }
+    }
+
+    .pct {
+      position: absolute;
+      right: 0;
+      top: -1.4rem;
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-shadow: var(--glow);
+    }
+
+    .redirect-msg {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(0.6rem, 1.8vw, 0.75rem);
+      letter-spacing: 0.2em;
+      color: rgba(0,255,231,0.4);
+      margin-top: 1.5rem;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* Corner decorations */
+    .corner {
+      position: fixed;
+      width: clamp(30px, 5vw, 60px);
+      height: clamp(30px, 5vw, 60px);
+      opacity: 0.3;
+    }
+    .corner-tl { top: clamp(10px,2vw,20px); left: clamp(10px,2vw,20px); border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+    .corner-tr { top: clamp(10px,2vw,20px); right: clamp(10px,2vw,20px); border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+    .corner-bl { bottom: clamp(10px,2vw,20px); left: clamp(10px,2vw,20px); border-bottom: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+    .corner-br { bottom: clamp(10px,2vw,20px); right: clamp(10px,2vw,20px); border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+
+    /* Mobile — extra small screens */
+    @media (max-width: 400px) {
+      .glitch-wrapper { margin-bottom: 0.8rem; }
+      .terminal-box { margin: 0.8rem auto; }
+      .log-line { line-height: 1.8; }
+      .redirect-msg { letter-spacing: 0.1em; margin-top: 0.8rem; }
+    }
+
+    /* Landscape mobile — prevent overflow */
+    @media (max-height: 500px) {
+      .terminal-box { padding: 0.6rem 1rem; }
+      .log-line { line-height: 1.6; }
+      .progress-wrap { margin: 0.5rem auto; }
+      .glitch-wrapper { margin-bottom: 0.4rem; }
+      .redirect-msg { margin-top: 0.5rem; }
+    }
+
+    /* Reduce motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    /* Particles */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-10vh) translateX(var(--dx)); opacity: 0; }
+    }
+
+    /* Flash overlay on redirect */
+    .flash {
+      position: fixed;
+      inset: 0;
+      background: var(--accent);
+      opacity: 0;
+      z-index: 999;
+      pointer-events: none;
+      animation: flashOut 0.5s ease-out 3.9s forwards;
+    }
+
+    @keyframes flashOut {
+      0%  { opacity: 0; }
+      30% { opacity: 0.6; }
+      100% { opacity: 0; }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>WNZY PROJECT</h1>
-    <p>Are you guys waiting for me?</p>
-  </header>
 
-  <!-- GIF 16:9 -->
-  <section class="hero">
-    <img src="images/hero.gif" alt="Hero GIF">
-  </section>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+  <div class="flash"></div>
 
-  <main>
-    <section class="bio">
-      <h2>『 Small History 』</h2>
-      <p>WINZYEDZ, formerly known in the editing scene as MyAonHD, has been a creator on TikTok, YouTube, and CapCut for over 4 years. I also have a deep passion for farming and mechanical work.</p>
-      <p>You can see my following channels below.</p>
-    </section>
+  <div class="particles" id="particles"></div>
 
-    <section class="links">
-      <h2>『 Follow? 』</h2>
-      <div class="button-group">
-        <a href="https://web.facebook.com/rahoo.ohmjan" target="_blank" class="btn facebook">
-          <img src="images/facebook.png" alt="Facebook"> Facebook
-        </a>
-        <a href="https://www.tiktok.com/@whinzy85" target="_blank" class="btn tiktok">
-          <img src="images/tiktok.png" alt="TikTok"> TikTok
-        </a>
-        <a href="https://www.youtube.com/@Winzyedz" target="_blank" class="btn youtube">
-          <img src="images/youtube.png" alt="YouTube"> YouTube
-        </a>
-        <a href="https://whatsapp.com/channel/0029VbAerb33QxS7igJSas1O" target="_blank" class="btn whatsapp">
-          <img src="images/whatsapp.png" alt="WhatsApp"> WhatsApp
-        </a>
-        <a href="https://discord.gg/DBzg2YCKBJ" target="_blank" class="btn discord">
-          <img src="images/discord.png" alt="Discord"> Discord
-        </a>
-        <a href="https://mobile.capcutshare.com/sv2/ZSSwbRgAW/" target="_blank" class="btn capcut">
-          <img src="images/capcut.png" alt="CapCut"> CapCut
-        </a>
+  <div class="container">
+    <div class="glitch-wrapper">
+      <div class="glitch" data-text="ACCESS REROUTED">ACCESS REROUTED</div>
+    </div>
+
+    <div class="terminal-box">
+      <div class="log-line">› Initializing connection protocol...</div>
+      <div class="log-line warn">⚠ Route /website deprecated</div>
+      <div class="log-line">› Locating primary endpoint...</div>
+      <div class="log-line ok">✔ Primary node found — winzyedz.github.io</div>
+      <div class="log-line">› Encrypting handshake...</div>
+      <div class="log-line ok">✔ Tunnel established. Redirecting now.</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>REROUTING TRAFFIC</span>
+        <span id="pctLabel">0%</span>
       </div>
-    </section>
+      <div class="progress-track">
+        <div class="progress-fill" id="bar"></div>
+      </div>
+    </div>
 
-    <!-- Audio Player -->
-<section class="audio-player">
-  <div class="audio-info">
-    <img src="images/music-icon.png" alt="Music Icon" class="music-icon">
-    <span class="music-title">danza kuduro - TikTok Music</span>
+    <div class="redirect-msg">▸ TRANSFERRING TO MAIN NODE ◂</div>
   </div>
-  <audio id="bgMusic" loop>
-    <source src="audio/janda.mp3" type="audio/mpeg">
-    Your browser does not support the audio element.
-  </audio>
-  <div class="audio-controls">
-    <button id="playPause">Pause</button>
-    <label for="volume">Volume</label>
-    <input type="range" id="volume" min="0" max="1" step="0.01" value="0.0">
-  </div>
-</section>
-  </main>
 
-  <footer>
-    <p>© 2025 WNZY PROJECT BY WINZYEDZ</p>
-  </footer>
+  <script>
+    // Particle generator — fewer on mobile to save performance
+    const container = document.getElementById('particles');
+    const isMobile = window.innerWidth < 600;
+    const count = isMobile ? 15 : 35;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (6 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      p.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+      if (Math.random() > 0.7) p.style.background = '#ff2d6b';
+      container.appendChild(p);
+    }
 
-  <script src="script.js"></script>
+    // Live % counter synced to bar animation
+    const label = document.getElementById('pctLabel');
+    const keyframes = [
+      { t: 0,    v: 0   },
+      { t: 1050, v: 40  },
+      { t: 2100, v: 70  },
+      { t: 2975, v: 90  },
+      { t: 3800, v: 100 },
+    ];
+
+    const start = performance.now() + 300;
+    function tick(now) {
+      const elapsed = Math.max(0, now - start);
+      let pct = 0;
+      for (let i = keyframes.length - 1; i >= 0; i--) {
+        if (elapsed >= keyframes[i].t) {
+          const next = keyframes[i + 1];
+          if (next) {
+            const ratio = (elapsed - keyframes[i].t) / (next.t - keyframes[i].t);
+            pct = keyframes[i].v + ratio * (next.v - keyframes[i].v);
+          } else {
+            pct = keyframes[i].v;
+          }
+          break;
+        }
+      }
+      pct = Math.min(100, Math.round(pct));
+      label.textContent = pct + '%';
+      if (pct < 100) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Redirect after animation
+    setTimeout(() => {
+      window.location.replace('https://winzyedz.github.io/');
+    }, 4200);
+  </script>
 </body>
 </html>
